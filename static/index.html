@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SunSpot · Find the sunshine</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="SunSpot home"><span class="logo">☀</span> SunSpot<span class="brand-dot">.</span></a><div class="top-place"><span class="pin">◉</span> Thapar Institute, Patiala</div><span class="top-status" id="connection">● Connecting</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">WINTER CAMPUS EXPLORER</p><h1>Find your place in the sun.</h1><p>Find outdoor seating, walk in the warmth, and know when the shade arrives.</p></div><div class="weather" id="weather"><span class="weather-icon">☀</span><div><strong>Weather loading</strong><small>Patiala · local forecast</small></div></div></section>
+<div class="workspace">
+<aside class="panel">
+<nav class="tabs" aria-label="Features"><button class="tab active" data-tab="spot"><span>☀</span>SunSpot</button><button class="tab" data-tab="walk"><span>↗</span>SunWalk</button><button class="tab" data-tab="alert"><span>◷</span>SunAlert</button></nav>
+<div class="controls">
+<div class="date-line"><label for="date">Date <span>IST</span></label><input id="date" type="date"></div>
+<div class="time-label"><label for="time">Explore time</label><strong id="time-display">11:00 AM</strong></div>
+<input id="time" type="range" min="360" max="1140" step="5" value="660"><div class="ticks"><span>6 AM</span><span>12 PM</span><span>7 PM</span></div>
+</div>
+<section id="spot" class="mode">
+<div class="mode-head"><div><h2>Find a sunny spot</h2><p>How long would you like to stay?</p></div></div>
+<div class="segments" id="durations"><button data-duration="30">30 min</button><button data-duration="60" class="active">1 hour</button><button data-duration="120">2 hours</button></div>
+<div class="result-title"><h3>Recommended places</h3><span id="result-count">—</span></div>
+<div id="spots" class="results" aria-live="polite"><p class="placeholder">Preparing the campus sunlight model…</p></div>
+</section>
+<section id="walk" class="mode hidden">
+<div class="mode-head"><h2>Walk towards the sun</h2><p>Compare a sunny route with the shortest path.</p></div>
+<label class="field">From<select id="start"></select></label><label class="field">To<select id="end"></select></label>
+<label class="field">Prioritise sunshine <strong id="preference-label">80%</strong><input type="range" id="preference" min="0" max="100" step="10" value="80"></label>
+<button class="primary" id="find-route">Find walking routes <span>↗</span></button>
+<div id="route-results" class="results" aria-live="polite"><p class="placeholder">Choose two labelled outdoor spots to compare routes.</p></div>
+</section>
+<section id="alert" class="mode hidden">
+<div class="mode-head"><h2>Stay ahead of shade</h2><p>Receive a reminder before your spot loses sunlight.</p></div>
+<div id="alert-content"><p class="placeholder">Select a sunny spot on the map.</p></div>
+</section>
+<div class="panel-foot"><span class="info">ⓘ</span><p>Building-height scenarios and five-minute estimates. Trees, seating access and actual shadow conditions need field verification.</p></div>
+</aside>
+<section class="map-panel">
+<div class="map-head"><div><h2>Campus sunlight map</h2><p id="map-subtitle">Thapar · approximate building shadows</p></div><button id="toggle-shadow" class="small toggle active" aria-pressed="true">◐ Shadows</button></div>
+<div class="map-wrap" id="map-wrap"><canvas id="map" tabindex="0" aria-label="Interactive campus map. Use location list to select a seating marker."></canvas>
+<div class="map-overlay"><div class="map-chip"><span class="sun-icon">☀</span><strong id="sun-angle">—</strong><span>solar elevation</span></div><div class="map-chip"><strong id="sun-direction">—</strong><span>sun direction</span></div></div>
+<div class="map-buttons"><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="reset-view" title="Fit campus" aria-label="Fit campus">⌂</button></div>
+<div id="map-loading" class="loading">Calculating sunlight…</div>
+<div class="north"><span>↑</span>N</div>
+</div>
+<div class="map-footer"><div class="legend"><span><i class="key sunny"></i>Sunny</span><span><i class="key uncertain"></i>Uncertain</span><span><i class="key shaded"></i>Shade</span><span><i class="key lawn"></i>Outdoor area</span><span><i class="key building"></i>Building</span></div><span class="credit">© OpenStreetMap · Overture Maps contributors</span></div>
+</section>
+</div>
+<footer><span>SunSpot · Thapar winter hackathon</span><span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap ODbL</a> · <a href="https://overturemaps.org/" target="_blank" rel="noreferrer">Overture</a> · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+</main>
+<script src="/app.js"></script>
+</body></html>
