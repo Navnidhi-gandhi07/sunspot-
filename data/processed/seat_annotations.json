@@ -1,0 +1,342 @@
+[
+  {
+    "id": "s01",
+    "name": "COS Complex seating",
+    "x": 449.14,
+    "y": 537.48,
+    "lat": 30.354343530685192,
+    "lon": 76.36252548003118,
+    "original_pixel": [
+      285,
+      219
+    ],
+    "original_xy": [
+      449.1417624521073,
+      537.4750957854405
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s02",
+    "name": "E Hostel outdoor area",
+    "x": 882.09,
+    "y": 635.18,
+    "lat": 30.35517792078239,
+    "lon": 76.36704150783378,
+    "original_pixel": [
+      511,
+      168
+    ],
+    "original_xy": [
+      882.0919540229885,
+      635.176245210728
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s03",
+    "name": "G Hostel seating",
+    "x": 830.37,
+    "y": 564.3,
+    "lat": 30.35454408892692,
+    "lon": 76.36649455374032,
+    "original_pixel": [
+      484,
+      205
+    ],
+    "original_xy": [
+      830.367816091954,
+      564.2950191570881
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s04",
+    "name": "Central academic complex",
+    "x": 1148.38,
+    "y": 593.03,
+    "lat": 30.35476870228915,
+    "lon": 76.36980624788674,
+    "original_pixel": [
+      650,
+      190
+    ],
+    "original_xy": [
+      1148.375478927203,
+      593.0306513409962
+    ],
+    "adjustment_m": 0.0,
+    "status": "needs_review",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s05",
+    "name": "Academic courtyard",
+    "x": 1244.16,
+    "y": 623.68,
+    "lat": 30.355034778220677,
+    "lon": 76.37080651547899,
+    "original_pixel": [
+      700,
+      174
+    ],
+    "original_xy": [
+      1244.1609195402298,
+      623.6819923371647
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s06",
+    "name": "Upper semicircular lawn",
+    "x": 1198.18,
+    "y": 740.54,
+    "lat": 30.356094033523316,
+    "lon": 76.37034293243873,
+    "original_pixel": [
+      676,
+      113
+    ],
+    "original_xy": [
+      1198.183908045977,
+      740.5402298850574
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s07",
+    "name": "TSLAS north seating",
+    "x": 1301.63,
+    "y": 826.75,
+    "lat": 30.35686046430063,
+    "lon": 76.37142992155879,
+    "original_pixel": [
+      730,
+      68
+    ],
+    "original_xy": [
+      1301.6321839080458,
+      826.7471264367816
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s08",
+    "name": "Directorate east seating",
+    "x": 1397.42,
+    "y": 403.38,
+    "lat": 30.35303054779165,
+    "lon": 76.37237303255496,
+    "original_pixel": [
+      780,
+      289
+    ],
+    "original_xy": [
+      1397.4176245210726,
+      403.37547892720306
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s09",
+    "name": "H Hostel seating",
+    "x": 686.69,
+    "y": 355.48,
+    "lat": 30.35267589479821,
+    "lon": 76.36497378121263,
+    "original_pixel": [
+      409,
+      314
+    ],
+    "original_xy": [
+      686.6896551724137,
+      355.48275862068965
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s10",
+    "name": "D Hostel south seating",
+    "x": 232.67,
+    "y": 127.51,
+    "lat": 30.350668485821984,
+    "lon": 76.36022242021141,
+    "original_pixel": [
+      172,
+      433
+    ],
+    "original_xy": [
+      232.66666666666666,
+      127.51340996168585
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s11",
+    "name": "C Hostel south seating",
+    "x": 303.55,
+    "y": 146.67,
+    "lat": 30.350833638519788,
+    "lon": 76.36096212936232,
+    "original_pixel": [
+      209,
+      423
+    ],
+    "original_xy": [
+      303.5478927203065,
+      146.67049808429124
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s12",
+    "name": "O Hostel south seating",
+    "x": 451.06,
+    "y": 167.74,
+    "lat": 30.35100776374939,
+    "lon": 76.36249918189434,
+    "original_pixel": [
+      286,
+      412
+    ],
+    "original_xy": [
+      451.0574712643678,
+      167.74329501915713
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s13",
+    "name": "B Hostel south seating",
+    "x": 518.11,
+    "y": 167.74,
+    "lat": 30.35100049210038,
+    "lon": 76.363196645609,
+    "original_pixel": [
+      321,
+      412
+    ],
+    "original_xy": [
+      518.1072796934866,
+      167.74329501915713
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s14",
+    "name": "South residences west",
+    "x": 654.12,
+    "y": 188.82,
+    "lat": 30.351175839088814,
+    "lon": 76.36461413832735,
+    "original_pixel": [
+      392,
+      401
+    ],
+    "original_xy": [
+      654.1226053639847,
+      188.81609195402302
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s15",
+    "name": "South residences central",
+    "x": 778.64,
+    "y": 204.14,
+    "lat": 30.351300571973418,
+    "lon": 76.36591134972255,
+    "original_pixel": [
+      457,
+      393
+    ],
+    "original_xy": [
+      778.6436781609195,
+      204.1417624521073
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s16",
+    "name": "South residences east",
+    "x": 853.36,
+    "y": 213.72,
+    "lat": 30.351378862006772,
+    "lon": 76.36668972593837,
+    "original_pixel": [
+      496,
+      388
+    ],
+    "original_xy": [
+      853.3563218390805,
+      213.72030651341004
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  },
+  {
+    "id": "s17",
+    "name": "Q Hostel south seating",
+    "x": 941.48,
+    "y": 240.54,
+    "lat": 30.351611231920366,
+    "lon": 76.36760975989894,
+    "original_pixel": [
+      542,
+      374
+    ],
+    "original_xy": [
+      941.4789272030652,
+      240.54022988505744
+    ],
+    "adjustment_m": 0.0,
+    "status": "annotated",
+    "source": "user-marked screenshot; approximate georeference",
+    "verified": false
+  }
+]
