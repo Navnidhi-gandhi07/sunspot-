@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 .pytest_cache/
 artifacts/
+node_modules/
+package-lock.json
