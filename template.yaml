@@ -1,0 +1,42 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: SunSpot - Thapar campus winter sunlight exploration
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 28
+    MemorySize: 1024
+Resources:
+  SunSpotApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+  SunSpotFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: lambda_handler.handler
+      Architectures:
+        - x86_64
+      Events:
+        Root:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SunSpotApi
+            Path: /
+            Method: GET
+            PayloadFormatVersion: '2.0'
+        Proxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SunSpotApi
+            Path: /{proxy+}
+            Method: GET
+            PayloadFormatVersion: '2.0'
+Outputs:
+  SunSpotUrl:
+    Description: URL of the SunSpot application
+    Value: !Sub 'https://${SunSpotApi}.execute-api.${AWS::Region}.amazonaws.com/'
