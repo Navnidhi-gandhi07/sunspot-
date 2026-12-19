@@ -61,14 +61,14 @@ async function loadWeather(){
  }catch{if(id===weatherId)$('weather').innerHTML='<strong>Weather unavailable</strong>'}
 }
 async function refresh(){
- const id=++queryId; $('time-display').textContent=human(hhmm());$('map-loading').classList.remove('hidden');$('map-loading').textContent='Calculating sunlight…';
+ const id=++queryId; ++routeId; $('find-route').disabled=false; $('time-display').textContent=human(hhmm());$('map-loading').classList.remove('hidden');$('map-loading').textContent='Calculating sunlight…';
  try{let d=await api('/api/predict',params({duration}));if(id!==queryId)return;prediction=d;walk=null;if(!selected)selected=d.spots.find(s=>s.state!=='needs_review')?.id;renderSpots();renderAlert();updateSun();draw();$('connection').textContent='● Campus model ready';$('map-loading').classList.add('hidden');if(selectedTab==='walk')runRoute();loadWeather()}
  catch(e){if(id!==queryId)return;$('map-loading').textContent='Could not calculate: '+e.message;$('connection').textContent='● Model offline'}
 }
 function queueRefresh(){ $('time-display').textContent=human(hhmm());clearTimeout(debounceId);debounceId=setTimeout(refresh,180)}
 $('date').addEventListener('change',queueRefresh);$('time').addEventListener('input',queueRefresh);
 qa('[data-duration]').forEach(b=>b.addEventListener('click',()=>{duration=+b.dataset.duration;qa('[data-duration]').forEach(x=>x.classList.toggle('active',x===b));refresh()}));
-qa('.tab').forEach(b=>b.addEventListener('click',()=>{selectedTab=b.dataset.tab;qa('.tab').forEach(t=>t.classList.toggle('active',t===b));qa('.mode').forEach(m=>m.classList.toggle('hidden',m.id!==selectedTab));if(selectedTab==='alert')renderAlert();if(selectedTab==='walk')renderRoute();draw()}));
+qa('.tab').forEach(b=>b.addEventListener('click',()=>{selectedTab=b.dataset.tab;qa('.tab').forEach(t=>t.classList.toggle('active',t===b));qa('.mode').forEach(m=>m.classList.toggle('hidden',m.id!==selectedTab));if(selectedTab==='alert'){const current=prediction?.spots.find(s=>s.id===selected);if(!current?.shade_at){const transition=prediction?.spots.find(s=>s.shade_at);if(transition)selected=transition.id}renderSpots();renderAlert()}if(selectedTab==='walk')renderRoute();draw()}));
 $('toggle-shadow').addEventListener('click',()=>{showShadow=!showShadow;$('toggle-shadow').classList.toggle('active',showShadow);$('toggle-shadow').setAttribute('aria-pressed',showShadow);draw()});
 $('zoom-in').addEventListener('click',()=>{view.zoom=Math.min(4,view.zoom*1.3);draw()});$('zoom-out').addEventListener('click',()=>{view.zoom=Math.max(.7,view.zoom/1.3);draw()});$('reset-view').addEventListener('click',()=>{view={zoom:1,x:0,y:0};draw()});
 canvas.addEventListener('wheel',e=>{e.preventDefault();view.zoom=Math.max(.7,Math.min(4,view.zoom*(e.deltaY>0?.88:1.13)));draw()},{passive:false});
@@ -79,7 +79,7 @@ canvas.addEventListener('pointercancel',()=>{drag=null;canvas.classList.remove('
 new ResizeObserver(resize).observe(canvas);
 function populate(){
  let options=campus.seats.filter(s=>s.status==='annotated').map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');
- $('start').innerHTML=options;$('end').innerHTML=options;$('start').value='s01';$('end').value='s17';
+ $('start').innerHTML=options;$('end').innerHTML=options;$('start').value='s09';$('end').value='s12';
 }
 function renderRoute(){
  if(!walk)return;
@@ -93,7 +93,7 @@ async function runRoute(){
  catch(e){if(id===routeId){walk=null;$('route-results').innerHTML='<p class="error">'+esc(e.message)+'</p>';draw()}}
  finally{if(id===routeId)$('find-route').disabled=false}
 }
-$('find-route').addEventListener('click',runRoute);
+$('find-route').addEventListener('click',runRoute);['start','end'].forEach(id=>$(id).addEventListener('change',()=>{++routeId;walk=null;$('find-route').disabled=false;$('route-results').innerHTML='<p class="placeholder">Select Find walking routes to compare these endpoints.</p>';draw()}));
 $('preference').addEventListener('input',()=>{$('preference-label').textContent=$('preference').value+'%'});
 let alerts=[];
 try{alerts=JSON.parse(localStorage.getItem('sunspot-reminders-v1')||'[]');if(!Array.isArray(alerts))alerts=[]}catch{alerts=[]}
