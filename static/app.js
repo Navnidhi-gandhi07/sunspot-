@@ -95,5 +95,43 @@ async function runRoute(){
 }
 $('find-route').addEventListener('click',runRoute);
 $('preference').addEventListener('input',()=>{$('preference-label').textContent=$('preference').value+'%'});
-function renderAlert(){if(!prediction)return;const s=prediction.spots.find(x=>x.id===selected);$('alert-content').innerHTML=s?'<div class="alert-box"><strong>'+esc(s.name)+'</strong><p>Estimated shade transition: '+formatTime(s.shade_at)+'</p><p>Reminder scheduling will be available in the next stage.</p></div>':'<p class="placeholder">Select a seating spot.</p>'}
+let alerts=[];
+try{alerts=JSON.parse(localStorage.getItem('sunspot-reminders-v1')||'[]');if(!Array.isArray(alerts))alerts=[]}catch{alerts=[]}
+let lead=15;
+function saveAlerts(){try{localStorage.setItem('sunspot-reminders-v1',JSON.stringify(alerts))}catch{}}
+function toast(message){
+ let el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=message;document.body.appendChild(el);setTimeout(()=>el.remove(),8500);
+}
+function checkAlerts(){
+ const now=Date.now();let changed=false;
+ for(const a of alerts){
+  if(!a.sent&&a.trigger<=now){
+   a.sent=true;changed=true;toast('SunAlert: '+a.name+' may become shaded at '+formatTime(a.shadeAt)+'.');
+   if('Notification' in window&&Notification.permission==='granted'){try{new Notification('SunSpot · Shade reminder',{body:a.name+' may become shaded at '+formatTime(a.shadeAt)})}catch{}}
+  }
+ }
+ saveAlerts();
+ if(selectedTab==='alert'&&changed)renderAlert();
+}
+function renderAlert(){
+ if(!prediction||!campus)return;
+ const spots=prediction.spots.filter(x=>x.state!=='needs_review'), s=spots.find(x=>x.id===selected)||spots[0];
+ if(!s)return;const options=spots.map(x=>'<option value="'+x.id+'" '+(x.id===s.id?'selected':'')+'>'+esc(x.name)+'</option>').join('');
+ let at=s.shade_at?new Date(s.shade_at).getTime():null,can=at!==null&&at-lead*60000>Date.now();
+ let status=s.shade_at?'First predicted shade sample':s.minutes>=240?'No transition in the next 4 hours':'This spot is not predicted to be sunny now.';
+ let cards=alerts.length?alerts.map(a=>'<div class="alert-row"><span><strong>'+esc(a.name)+'</strong><br>'+formatTime(a.trigger)+(a.sent?' · delivered':' · scheduled')+'</span><button data-remove-alert="'+esc(a.id)+'">Remove</button></div>').join(''):'<p class="placeholder">No scheduled reminders yet.</p>';
+ $('alert-content').innerHTML='<label class="field">Outdoor spot<select id="alert-seat">'+options+'</select></label><div class="alert-box"><span class="alert-title">'+esc(s.name)+'</span><div class="alert-time">'+formatTime(s.shade_at)+'</div><p>'+esc(status)+' · 5-minute samples. '+(s.shade_at?'Estimated, not guaranteed.':'')+'</p></div><label class="field">Remind me before shade<select id="alert-lead"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label><button class="primary" id="schedule" '+(can?'':'disabled')+'>Schedule reminder <span>◷</span></button><button id="preview" style="width:100%">Preview reminder</button><p class="spot-meta">Reminders run while this app is open. Browser notifications are optional. '+(!can?'Choose a future sunny date/time with a predicted shade transition to schedule.':'')+'</p><div class="result-title"><h3>Your reminders</h3></div>'+cards;
+ $('alert-seat').addEventListener('change',e=>selectSpot(e.target.value));$('alert-lead').value=String(lead);$('alert-lead').addEventListener('change',e=>{lead=+e.target.value;renderAlert()});
+ $('preview').addEventListener('click',()=>toast('Preview · '+s.name+' may become shaded soon. Consider moving to a sunnier spot.'));
+ $('schedule').addEventListener('click',async()=>{
+   const trigger=at-lead*60000;if(trigger<=Date.now()){toast('Choose a future reminder time.');return}
+   if(alerts.some(a=>!a.sent&&a.spot===s.id&&a.trigger===trigger)){toast('This reminder is already scheduled.');return}
+   alerts.push({id:Date.now()+'-'+s.id,spot:s.id,name:s.name,trigger,shadeAt:s.shade_at,sent:false});saveAlerts();
+   if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}
+   toast('Reminder scheduled for '+formatTime(trigger)+' IST. Keep SunSpot open.');renderAlert()
+ });
+ qa('[data-remove-alert]').forEach(b=>b.addEventListener('click',()=>{alerts=alerts.filter(a=>a.id!==b.dataset.removeAlert);saveAlerts();renderAlert()}));
+}
+setInterval(checkAlerts,10000);
+
 (async()=>{try{campus=await api('/api/campus');populate();resize();await refresh()}catch(e){$('map-loading').textContent='Could not load campus: '+e.message;$('connection').textContent='● Offline'}})();
